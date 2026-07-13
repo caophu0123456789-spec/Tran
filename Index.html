@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Mời Hẹn Hò Siêu Cấp Đáng Yêu</title>
+    <style>
+        :root {
+            --primary-pink: #ff7597;
+            --soft-pink: #ffb3c6;
+            --light-bg: #fff0f3;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            background-image: radial-gradient(#ffccd5 20%, transparent 20%),
+                              radial-gradient(#ffccd5 20%, transparent 20%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 117, 151, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        h2 {
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        /* Nút chung */
+        .btn {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(255, 117, 151, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #ff4d79;
+            transform: scale(1.05);
+        }
+
+        /* Bước 1: Nút Không tinh nghịch */
+        .btn-container {
+            position: relative;
+            height: 80px;
+            margin-top: 2rem;
+        }
+
+        #btn-no {
+            background-color: #95a5a6;
+            position: absolute;
+            left: 55%;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        #btn-yes {
+            position: absolute;
+            right: 55%;
+        }
+
+        /* Bước 2 & 3: Lịch và Giờ */
+        input[type="date"], input[type="time"] {
+            padding: 12px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            outline: none;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        input[type="date"]:focus, input[type="time"]:focus {
+            border-color: var(--primary-pink);
+        }
+
+        /* Bước 4: Món ăn */
+        .food-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .food-option {
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .food-option:hover {
+            border-color: var(--soft-pink);
+            background-color: #fff5f7;
+        }
+
+        .food-option.selected {
+            border-color: var(--primary-pink);
+            background-color: #ffe3e8;
+            transform: scale(1.02);
+        }
+
+        .food-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .food-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Hiệu ứng hoa anh đào/tim bay nhẹ */
+        .heart-icon {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 1rem;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.15); }
+            80%, 100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary-box {
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed var(--primary-pink);
+            margin-bottom: 1.5rem;
+            text-align: left;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart-icon">❤️</div>
+
+        <!-- BƯỚC 1: HỎI ĐI CHƠI -->
+        <div id="step-1" class="step active">
+            <h2>Trân có muốn đi chơi ko?</h2>
+            <div class="btn-container">
+                <button id="btn-yes" class="btn" onclick="nextStep(2)">Có chứ! ✨</button>
+                <button id="btn-no" class="btn">Không 😢</button>
+            </div>
+        </div>
+
+        <!-- BƯỚC 2: CHỌN NGÀY -->
+        <div id="step-2" class="step">
+            <h2>Chọn một ngày thật đẹp nhé!</h2>
+            <input type="date" id="date-picker">
+            <br>
+            <button class="btn" onclick="saveDate()">Tiếp theo Đêi ➔</button>
+        </div>
+
+        <!-- BƯỚC 3: CHỌN GIỜ -->
+        <div id="step-3" class="step">
+            <h2>Mấy giờ chúng mình gặp nhau nhỉ?</h2>
+            <input type="time" id="time-picker" value="19:00">
+            <br>
+            <button class="btn" onclick="saveTime()">Tiếp tục nào ➔</button>
+        </div>
+
+        <!-- BƯỚC 4: CHỌN MÓN ĂN -->
+        <div id="step-4" class="step">
+            <h2>Hôm đó Trân muốn ăn gì nào?</h2>
+            <div class="food-grid">
+                <div class="food-option" onclick="selectFood(this, 'Lẩu katinat/Buffet')">
+                    <div class="food-emoji">🍲</div>
+                    <div class="food-name">Lẩu / BBQ</div>
+                </div>
+                <div class="food-option" onclick="selectFood(this, 'Đồ Hàn Quốc')">
+                    <div class="food-emoji">🍱</div>
+                    <div class="food-name">Đồ Hàn Quốc</div>
+                </div>
+                <div class="food-option" onclick="selectFood(this, 'Sushi / Đồ Nhật')">
+                    <div class="food-emoji">🍣</div>
+                    <div class="food-name">Sushi / Đồ Nhật</div>
+                </div>
+                <div class="food-option" onclick="selectFood(this, 'Mì Ý / Pizza')">
+                    <div class="food-emoji">🍕</div>
+                    <div class="food-name">Mì Ý / Pizza</div>
+                </div>
+            </div>
+            <button class="btn" onclick="submitAll()">Chốt đơn! 🎉</button>
+        </div>
+
+        <!-- BƯỚC CUỐI: KẾT QUẢ -->
+        <div id="step-final" class="step">
+            <h2>Hẹn hò thành công! 🥰</h2>
+            <p style="margin-bottom: 15px;">Lịch hẹn của tụi mình đã được lên sẵn:</p>
+            <div class="summary-box">
+                📌 <b>Người đi cùng:</b> Trân đáng yêu<br>
+                📅 <b>Ngày:</b> <span id="summary-date"></span><br>
+                ⏰ <b>Thời gian:</b> <span id="summary-time"></span><br>
+                🍴 <b>Món ăn:</b> <span id="summary-food"></span>
+            </div>
+            <p style="font-size: 0.9rem; color: #aaa;">Chụp màn hình này gửi cho tớ nhé! 😉</p>
+        </div>
+    </div>
+
+    <script>
+        // Khởi tạo ngày tối thiểu là ngày hôm nay
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date-picker').min = today;
+        document.getElementById('date-picker').value = today;
+
+        // Xử lý nút KHÔNG tinh nghịch (khi rê chuột hoặc chạm vào sẽ tự đổi vị trí)
+        const btnNo = document.getElementById('btn-no');
+        
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 50) - (window.innerWidth / 2 - 150);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 50) - (window.innerHeight / 2 - 150);
+            
+            // Giới hạn nút không chạy quá xa khỏi vùng màn hình
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = Math.max(20, Math.min(window.innerWidth - 120, Math.abs(x))) + 'px';
+            btnNo.style.top = Math.max(20, Math.min(window.innerHeight - 80, Math.abs(y))) + 'px';
+        }
+
+        btnNo.addEventListener('mouseover', moveNoButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Ngăn hành vi click trên điện thoại
+            moveNoButton();
+        });
+
+        // Dữ liệu cuộc hẹn
+        let appointment = {
+            date: '',
+            time: '',
+            food: ''
+        };
+
+        // Chuyển bước
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+        }
+
+        function saveDate() {
+            const dateVal = document.getElementById('date-picker').value;
+            if(!dateVal) {
+                alert("Chọn ngày giùm tớ đi màaa!");
+                return;
+            }
+            // Định dạng lại ngày sang kiểu DD/MM/YYYY cho đẹp
+            const d = new Date(dateVal);
+            appointment.date = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+            nextStep(3);
+        }
+
+        function saveTime() {
+            const timeVal = document.getElementById('time-picker').value;
+            if(!timeVal) {
+                alert("Mấy giờ gặp được nhỉ?");
+                return;
+            }
+            appointment.time = timeVal;
+            nextStep(4);
+        }
+
+        function selectFood(element, foodName) {
+            document.querySelectorAll('.food-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            appointment.food = foodName;
+        }
+
+        function submitAll() {
+            if(!appointment.food) {
+                alert("Trân chưa chọn món kìa, đói bụng đóoo!");
+                return;
+            }
+            
+            // Hiển thị kết quả
+            document.getElementById('summary-date').innerText = appointment.date;
+            document.getElementById('summary-time').innerText = appointment.time;
+            document.getElementById('summary-food').innerText = appointment.food;
+            
+            nextStep('final');
+        }
+    </script>
+</body>
+</html>
